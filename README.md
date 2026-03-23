@@ -1,66 +1,98 @@
-## Foundry
+# 🎰 Decentralized Raffle — Smart Contract (Solidity + Foundry)
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+A provably fair, on-chain raffle system built in Solidity as part of my self-directed transition into **Web3 development and smart contract security**.
 
-Foundry consists of:
+---
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## 📌 What this project does
 
-## Documentation
+This is a decentralized lottery where:
 
-https://book.getfoundry.sh/
+- Users pay an entrance fee in ETH to register
+- All participants are tracked on-chain using a dynamic array
+- A random winner is selected (using Chainlink VRF for verifiable randomness)
+- The winner receives the full ETH prize automatically
 
-## Usage
+No middleman. No trust required. The contract handles everything.
 
-### Build
+---
 
-```shell
-$ forge build
+## 🧠 What I am learning
+
+This project is part of my hands-on Solidity learning path. Through building it, I am practicing:
+
+- **Solidity fundamentals**: state variables, visibility, `payable` functions, custom errors, events
+- **Data structure decisions**: when to use `mapping` vs `array` and why it matters (e.g., you can't pick a random element from a mapping — it has no index)
+- **Storage layout**: understanding `s_` (storage) and `i_` (immutable) naming conventions and their gas implications
+- **Foundry testing**: writing unit and fuzz tests with `vm.prank`, `vm.deal`, `vm.expectRevert`, and `vm.expectEmit`
+- **Chainlink VRF**: integrating off-chain randomness in a trust-minimized way
+- **Security mindset**: reviewing each function for reentrancy, access control issues, and incorrect state transitions
+
+---
+
+## 🛠️ Tech stack
+
+| Tool               | Purpose                            |
+| ------------------ | ---------------------------------- |
+| Solidity `^0.8.x`  | Smart contract language            |
+| Foundry            | Compile, test, deploy              |
+| Chainlink VRF v2.5 | Verifiable random winner selection |
+| Git + GitHub       | Version control and portfolio      |
+
+---
+
+## 📂 Project structure
+
+```
+├── src/
+│   └── Raffle.sol          # Main contract
+├── test/
+│   └── RaffleTest.t.sol    # Foundry test suite
+├── script/
+│   └── DeployRaffle.s.sol  # Deployment script
+└── README.md
 ```
 
-### Test
+---
 
-```shell
-$ forge test
+## 🚀 How to run
+
+```bash
+# Install dependencies
+forge install
+
+# Run tests
+forge test -vvv
+
+# Deploy to local anvil node
+anvil
+forge script script/DeployRaffle.s.sol --rpc-url http://localhost:8545 --broadcast
 ```
 
-### Format
+---
 
-```shell
-$ forge fmt
-```
+## 📈 My learning path
 
-### Gas Snapshots
+I am following a structured roadmap toward **smart contract auditing**:
 
-```shell
-$ forge snapshot
-```
+1. ✅ Solidity fundamentals (this project)
+2. ✅ Off-chain signing, assembly, storage slots
+3. 🔄 Cyfrin Updraft — Security & Auditing track
+4. ⏳ CodeHawks First Flights (competitive audits)
+5. ⏳ SSCD+ certification
+6. ⏳ Code4rena / Sherlock / Immunefi
 
-### Anvil
+I write a Foundry test suite for every contract I study — not just to verify behavior, but to practice reading code the way an auditor would.
 
-```shell
-$ anvil
-```
+---
 
-### Deploy
+## 👤 About me
 
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
+I am a data scientist with advanced Python skills, transitioning into Web3 development and smart contract security. I come from a strong analytical background, which helps me think precisely about edge cases, state transitions, and protocol economics.
 
-### Cast
+- 🐙 GitHub: [github.com/ichbinzeed](https://github.com/ichbinzeed)
+- 💼 LinkedIn: [linkedin.com/in/ichbinzeed](https://www.linkedin.com/in/ichbinzeed)
 
-```shell
-$ cast <subcommand>
-```
+---
 
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+_Built while studying the [Cyfrin Updraft](https://updraft.cyfrin.io/) curriculum — Patrick Collins' Solidity course._
